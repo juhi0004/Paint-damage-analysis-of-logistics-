@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVault Dashboard - Demo</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        /* Additional demo-specific styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Demo header */
+        .demo-header {
+            background: var(--gradient-primary);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--border-accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            animation: shimmer 2s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .demo-title {
+            font-family: 'Jersey 10', monospace;
+            font-size: 3rem;
+            color: var(--text-primary);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .demo-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin: 10px 0 0 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Interactive demo features */
+        .repo-card:hover .repo-card-title::after {
+            content: ' →';
+            opacity: 0;
+            animation: slideIn 0.3s ease forwards;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Demo notification */
+        .demo-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(74, 20, 140, 0.3);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .demo-notification.show {
+            transform: translateX(0);
+        }
+        
+        .demo-notification .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            float: right;
+            margin-left: 10px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        
+        .demo-notification .close-btn:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Header -->
+    <div class="demo-header">
+        <h1 class="demo-title">CodeVault Dashboard</h1>
+        <p class="demo-subtitle">Beautiful Purple Gradient Theme Demo</p>
+    </div>
+
+    <!-- Demo Notification -->
+    <div class="demo-notification" id="demoNotification">
+        <button class="close-btn" onclick="closeNotification()">&times;</button>
+        <strong>Demo Mode:</strong> Click on any repository card to see hover effects!
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <div class="page-container">
+        <section id="dashboard">
+            <!-- Sidebar with Suggested Repositories -->
+            <aside class="dashboard-sidebar">
+                <h3>Suggested Repositories</h3>
+                <div class="suggested-repos-list">
+                    <div class="repo-card clickable card" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">React Components Library</h4>
+                        <p class="repo-card-description">A comprehensive collection of reusable React components with modern styling and TypeScript support.</p>
+                        <span class="repo-card-owner">Owner: johndoe</span>
+                    </div>
+                    
+                    <div class="repo-card clickable card" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">Node.js API Starter</h4>
+                        <p class="repo-card-description">Production-ready Node.js API template with authentication, database integration, and comprehensive testing.</p>
+                        <span class="repo-card-owner">Owner: devteam</span>
+                    </div>
+                    
+                    <div class="repo-card clickable card" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">Machine Learning Toolkit</h4>
+                        <p class="repo-card-description">Python-based ML toolkit with pre-trained models, data preprocessing utilities, and visualization tools.</p>
+                        <span class="repo-card-owner">Owner: mlexpert</span>
+                    </div>
+                    
+                    <div class="repo-card clickable card" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">CSS Animation Library</h4>
+                        <p class="repo-card-description">Lightweight CSS animation library with smooth transitions and modern effects for web applications.</p>
+                        <span class="repo-card-owner">Owner: cssmaster</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="dashboard-main-content">
+                <div class="main-header">
+                    <h2>Your Repositories</h2>
+                    <input
+                        type="text"
+                        placeholder="Search your repositories..."
+                        class="input-field search-input"
+                        oninput="filterRepositories(this.value)"
+                        id="searchInput"
+                    />
+                </div>
+
+                <!-- User Repositories Grid -->
+                <div class="user-repos-grid" id="reposGrid">
+                    <div class="repo-card clickable card" data-name="portfolio-website" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">Portfolio Website</h4>
+                        <p class="repo-card-description">Personal portfolio website built with React and modern CSS animations. Features responsive design and dark mode support.</p>
+                    </div>
+                    
+                    <div class="repo-card clickable card" data-name="task-manager-app" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">Task Manager App</h4>
+                        <p class="repo-card-description">Full-stack task management application with real-time updates, drag-and-drop functionality, and team collaboration features.</p>
+                    </div>
+                    
+                    <div class="repo-card clickable card" data-name="weather-dashboard" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">Weather Dashboard</h4>
+                        <p class="repo-card-description">Interactive weather dashboard with location-based forecasts, historical data visualization, and mobile-first design.</p>
+                    </div>
+                    
+                    <div class="repo-card clickable card" data-name="e-commerce-platform" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">E-commerce Platform</h4>
+                        <p class="repo-card-description">Scalable e-commerce platform with payment integration, inventory management, and advanced analytics dashboard.</p>
+                    </div>
+                    
+                    <div class="repo-card clickable card" data-name="blog-cms" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">Blog CMS</h4>
+                        <p class="repo-card-description">Content management system for blogs with markdown support, SEO optimization, and multi-author collaboration.</p>
+                    </div>
+                    
+                    <div class="repo-card clickable card" data-name="data-visualization-tools" onclick="showClickEffect(this)">
+                        <h4 class="repo-card-title">Data Visualization Tools</h4>
+                        <p class="repo-card-description">Interactive data visualization library with customizable charts, real-time updates, and export capabilities.</p>
+                    </div>
+                </div>
+
+                <!-- Empty State (hidden by default) -->
+                <div class="empty-state-message" id="emptyState" style="display: none;">
+                    <p>No repositories match your search. Try a different search term!</p>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <script>
+        // Show demo notification on page load
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('demoNotification').classList.add('show');
+            }, 1000);
+        });
+
+        // Close notification
+        function closeNotification() {
+            document.getElementById('demoNotification').classList.remove('show');
+        }
+
+        // Auto-hide notification after 5 seconds
+        setTimeout(function() {
+            closeNotification();
+        }, 6000);
+
+        // Click effect for repository cards
+        function showClickEffect(element) {
+            // Create ripple effect
+            const ripple = document.createElement('div');
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(142, 36, 170, 0.3);
+                pointer-events: none;
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                width: 100px;
+                height: 100px;
+                left: 50%;
+                top: 50%;
+                margin-left: -50px;
+                margin-top: -50px;
+            `;
+            
+            element.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+            
+            // Show click feedback
+            const title = element.querySelector('.repo-card-title');
+            const originalText = title.textContent;
+            title.textContent = originalText + ' ✨';
+            
+            setTimeout(() => {
+                title.textContent = originalText;
+            }, 1000);
+        }
+
+        // Search functionality
+        function filterRepositories(searchTerm) {
+            const reposGrid = document.getElementById('reposGrid');
+            const emptyState = document.getElementById('emptyState');
+            const cards = reposGrid.querySelectorAll('.repo-card');
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.repo-card-title').textContent.toLowerCase();
+                const description = card.querySelector('.repo-card-description').textContent.toLowerCase();
+                const searchLower = searchTerm.toLowerCase();
+                
+                if (title.includes(searchLower) || description.includes(searchLower)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Show/hide empty state
+            if (visibleCount === 0 && searchTerm.length > 0) {
+                emptyState.style.display = 'block';
+                reposGrid.style.display = 'none';
+            } else {
+                emptyState.style.display = 'none';
+                reposGrid.style.display = 'grid';
+            }
+        }
+
+        // Add ripple animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Enhanced card interactions
+        document.querySelectorAll('.repo-card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                
+                this.style.setProperty('--mouse-x', x + '%');
+                this.style.setProperty('--mouse-y', y + '%');
+            });
+        });
+
+        // Loading state demo (optional)
+        function showLoadingState() {
+            const mainContent = document.querySelector('.dashboard-main-content');
+            mainContent.innerHTML = `
+                <div class="loading-message">Loading repositories...</div>
+            `;
+            
+            setTimeout(() => {
+                location.reload();
+            }, 2000);
+        }
+
+        // Error state demo (optional)
+        function showErrorState() {
+            const mainContent = document.querySelector('.dashboard-main-content');
+            mainContent.innerHTML = `
+                <div class="error-message">Failed to load repositories. Please try again later.</div>
+                <button onclick="location.reload()" style="
+                    background: var(--gradient-primary);
+                    color: var(--text-primary);
+                    border: none;
+                    padding: 12px 24px;
+                    border-radius: var(--border-radius);
+                    cursor: pointer;
+                    font-size: 16px;
+                    margin-top: 20px;
+                    transition: all 300ms ease;
+                ">Retry</button>
+            `;
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '/') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+        });
+
+        // Console welcome message
+        console.log(`
+        🎨 CodeVault Dashboard Demo
+        ═══════════════════════════
+        
+        Features showcased:
+        • Purple gradient theme matching auth.css
+        • Jersey 10 font for headings
+        • Smooth animations and transitions
+        • Interactive hover effects
+        • Responsive grid layout
+        • Search functionality
+        • Modern CSS variables
+        • Accessibility support
+        
+        Try:
+        • Hover over cards for effects
+        • Search for repositories
+        • Click on cards for ripple effects
+        • Press '/' to focus search
+        `);
+    </script>
+</body>
+</html>
